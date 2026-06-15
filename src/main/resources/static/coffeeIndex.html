@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<style>
+    #cards{
+        display:grid;
+        grid-template-columns:200px 200px 200px;
+        gap:15px;
+    }
+    .card{
+        background-color:antiquewhite;
+        border-radius:20px;
+        height:25vh;
+        text-align: center;
+
+    }
+</style>
+<body>
+<header>
+    <h1>Cozy Cup🍵</h1>
+</header>
+
+
+<div id="cards">
+    <div class="card">
+        <center>
+            <img src="https://tinyurl.com/2mrsnude" width="100" height="100">
+        </center>
+        <p>Cappaccino</p>
+    </div>
+
+    <div class="card">
+        <center>
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0GTpDvr6WtWtEtG2-TiGRLdq6iTOhoKhmNQ&s" width="100" height="100">
+        </center>
+        <p>Filter Coffee</p>
+    </div>
+
+    <div class="card">
+        <center>
+            <img src="https://lemoninginger.com/wp-content/uploads/2018/04/1804_Beverage_IcedCoffee-004.jpg" width="100" height="100">
+        </center>
+        <p>Cold Coffee</p>
+    </div>
+
+    <div class="card">
+        <center>
+            <!--            <img src="https://tinyurl.com/mszhkj72" width="100">-->
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQhRKT-yS4Rsf0-1CKDIWcpyIEyTe77bXdBVg&s" width="100" height="100">
+        </center>
+        <p>Chocolate Coffee</p>
+    </div>
+
+    <div class="card">
+        <img src="">
+        <p>Dalgona Coffee</p>
+    </div>
+
+    <div class="card">
+        <img src="">
+        <p>Espresso</p>
+    </div>
+</div>
+
+<div id="view">
+    <h1>View your Orders here </h1>
+    <form id="form">
+        <label>Your order: </label>
+        <input id="order" placeholder="Which coffee do u wanna order?"/>
+        <button type="submit">Order</button>
+    </form>
+
+    <h2>Orders so far..</h2>
+    <ul id="res"></ul>
+</div>
+
+</body>
+<script>
+
+    let form=document.getElementById("form");
+    let list=document.getElementById("res");
+
+    fetch("coffee")
+        .then(res => res.text())
+        .then(data => data.forEach(h => addCoffee(h)));
+
+    form.addEventListener("submit",e =>{
+        e.preventDefault();
+        let coffee=document.getElementById("order").value;
+        fetch("/coffee/"+coffee,{method:"POST"})
+            .then(res => res.text())
+            .then(coffee => addCoffee(coffee));
+
+        form.reset();
+    });
+
+    function addCoffee(coffee){
+        const li=document.createElement("li");
+        li.textContent=coffee;
+        list.appendChild(li);
+    }
+
+
+    // async function view(){
+    //     let c=document.getElementById("order");
+    //     let response=await fetch (`http://localhost:8080/coffee/${c}`);
+    //     let t=await response.text();
+    //     document.getElementById("res").textContent=t;
+    // }
+
+</script>
+</html>
+
+
